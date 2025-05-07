@@ -15,10 +15,17 @@ I'm working on file upload where the parameters are sent as an array of names an
 The normal way to access parameters is by name. For each name you get the array of values. Then, if I get a multipart file upload value, I can't easily tell which value is the array needs to change. I think I have a solution in place, but have to wait to test. I haven't gotten a chance to test this yet. We do a lot more file uploads now than we used to.
 
 Changes:
-20250506 - handled 2 new index by table datatypes used by manually defining the varchar2 length.
+20250507 - changed the procedure call in the script to call schema.package.procedure(params). I wanted on only allow executing locally owned packages. If the user had been granted other schema objects, this would stop them from calling them from a browser.
 
-20250506 - added dad_name to the headers since my code pulls that from the cgi_env and uses it occasionally in my plsql code.
+20250507 - Overloaded procedures for me tend to share a few parameters and have a few different. When querying user_arguments to get the data type, a select into could fetch more than one record, but they were all the same type. I added a distinct to the select to handle this. Honestly, I couldn't find one to test, but the select distinct would have fixed it and hos no noticeable impact otherwise.
 
 20250507 - on a few pages, parameters were passed for an index by table in mixed case - some were upper case and some lower case. This caused the script created to call the procedure with the named parameter twice. When I defined a key for parameters, I did a toLowerCase() to ensure it didn't duplicate the parameter.
 
 20250507 - tested image uploads. My previous note stated I added a change, but hadn't tested it. I works quite well.
+
+20250506 - created a class Dad. Created a collect of Dads in ConnectionPool and populated them on initialize. When a new Connection is requested from a dad that hasn't been initialized, it looks up the dad from the collection and uses it to create the PoolDataSource
+
+20250506 - handled 2 new index by table datatypes used by manually defining the varchar2 length.
+
+20250506 - added dad_name to the headers since my code pulls that from the cgi_env and uses it occasionally in my plsql code.
+
