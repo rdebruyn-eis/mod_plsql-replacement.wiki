@@ -13,3 +13,12 @@ I always used a table called images for file uploads, so my code does not includ
 I'm working on file upload where the parameters are sent as an array of names and an array of values. The issue here is the uploaded value includes the filename and the blob. After insert into the images table, I need to modify the filename since it's the primary key and must be unique. You can't change the values in the request object.
 
 The normal way to access parameters is by name. For each name you get the array of values. Then, if I get a multipart file upload value, I can't easily tell which value is the array needs to change. I think I have a solution in place, but have to wait to test. I haven't gotten a chance to test this yet. We do a lot more file uploads now than we used to.
+
+Changes:
+20250506 - handled 2 new index by table datatypes used by manually defining the varchar2 length.
+
+20250506 - added dad_name to the headers since my code pulls that from the cgi_env and uses it occasionally in my plsql code.
+
+20250507 - on a few pages, parameters were passed for an index by table in mixed case - some were upper case and some lower case. This caused the script created to call the procedure with the named parameter twice. When I defined a key for parameters, I did a toLowerCase() to ensure it didn't duplicate the parameter.
+
+20250507 - tested image uploads. My previous note stated I added a change, but hadn't tested it. I works quite well.
