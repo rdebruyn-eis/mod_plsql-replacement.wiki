@@ -23,6 +23,8 @@ Changes:
 
 20250507 - tested image uploads. My previous note stated I added a change, but hadn't tested it. I works quite well.
 
+20250506 - created a debugging error page. The code was simply adding a severe log entry to the server logs and then passing the stack trace and a server error. I no longer throw the server error. Instead, have a variable set that I can check and when true, I show my new debugging error page. If not set, it's meant to show a pretty error page. I haven't created that pretty error page yet. We always used the white page of death from the mod_plsql, so we'll just be using my new debugging error page for now.
+
 20250506 - created a class Dad. Created a collect of Dads in ConnectionPool and populated them on initialize. When a new Connection is requested from a dad that hasn't been initialized, it looks up the dad from the collection and uses it to create the PoolDataSource
 
 20250506 - handled 2 new index by table datatypes used by manually defining the varchar2 length.
