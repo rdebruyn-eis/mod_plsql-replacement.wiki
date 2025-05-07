@@ -2,14 +2,14 @@ I wasn't interested in building a full ords.jar functionality. We have used pl/s
 
 There are a few solutions out there, but any one required modification to run my code. Many were overly complicated for my taste. I prefer a simple approach and highly readable code.
 
+For the last few years, we set up a reverse proxy to handle tls. This has extended the life of our old web server, but now I'm back on this again. Eventually we will have to put the old web server to bed. We've extended the functionality of our apps. Getting end to end access from the browser to the database opens up so much we can do. I now see and can modify the plsql block that is run for each request and can modify it to suit my needs. 
+
 One big issue I faced was in plsql index by table bind variables. I evolved a pattern to write my plsql packages. I should have declared any plsql index by table variable to be of the same type such as owa.vc_arr. Instead I declared a local type in each package always named the same. names_arr is a table of varchar2(30) and values_arr is a table of varchar2(4000). You have to know the varchar2 length in order to bind the plsql index by table, so I query the user_arguments data dictionary table. That info allows me to decide if I'm binding a string or a plsql index by table as well as the varchar length.
 
-Dad configuration will need work. Right now, the dad is configured in the code. I would like to use a conf file for all dads or a conf file for each dad. I would also like to extend the application to manage the dads.
+Dad configuration needed work. I created a Dad class with a simple constructor and getter methods. I introduced connection pooling that has a collection of Dads. The code is pretty simple to initialize the collection even with a good number of Dads. Since I change Dads so seldom, I'm not sure if I'll try to manage from a config file or go further to create screens to manage the Dads.
 
-I always used a table called images for file uploads, so my code does not include that as far as the dad configuration. I also always assume a path of docs for file fetches
-
-I've implemented connection pooling, but the dad configuration is not controlling the initialization of the pooldatasource. I set them all up the same for min/max connections etc.
+I always used a table called images for file uploads, so my code does not include that as far as the dad configuration. I also always assume a path of docs for file fetches.
 
 I'm working on file upload where the parameters are sent as an array of names and an array of values. The issue here is the uploaded value includes the filename and the blob. After insert into the images table, I need to modify the filename since it's the primary key and must be unique. You can't change the values in the request object.
 
-The normal way to access parameters is by name. For each name you get the array of values. Then, if I get a multipart file upload value, I can't easily tell which value is the array needs to change. I think I have a solution in place, but have to wait to test.
+The normal way to access parameters is by name. For each name you get the array of values. Then, if I get a multipart file upload value, I can't easily tell which value is the array needs to change. I think I have a solution in place, but have to wait to test. I haven't gotten a chance to test this yet. We do a lot more file uploads now than we used to.
