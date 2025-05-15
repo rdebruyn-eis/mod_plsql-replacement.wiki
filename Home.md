@@ -15,6 +15,8 @@ I'm working on file upload where the parameters are sent as an array of names an
 The normal way to access parameters is by name. For each name you get the array of values. Then, if I get a multipart file upload value, I can't easily tell which value is the array needs to change. I think I have a solution in place, but have to wait to test. I haven't gotten a chance to test this yet. We do a lot more file uploads now than we used to.
 
 Changes:
+20250515 - Moved exception handling to show an error page with the exception message where it occurred. The Controller servlet calls initialSetup. If it returns true, it then calls setParameters. If it returns true, it calls showPage. If any return false, it calls myErrorResponse that shows a white page of death style page showing the error. If any error occurs, it gets saved to the database (other than in initialSetup). If not debuggings, shows a pretty error page instead.
+
 20250507 - changed the procedure call in the script to call schema.package.procedure(params). I wanted on only allow executing locally owned packages. If the user had been granted other schema objects, this would stop them from calling them from a browser.
 
 20250507 - Overloaded procedures for me tend to share a few parameters and have a few different. When querying user_arguments to get the data type, a select into could fetch more than one record, but they were all the same type. I added a distinct to the select to handle this. Honestly, I couldn't find one to test, but the select distinct would have fixed it and hos no noticeable impact otherwise.
