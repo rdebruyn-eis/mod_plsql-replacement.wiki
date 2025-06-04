@@ -15,6 +15,8 @@ I'm working on file upload where the parameters are sent as an array of names an
 The normal way to access parameters is by name. For each name you get the array of values. Then, if I get a multipart file upload value, I can't easily tell which value is the array needs to change. I think I have a solution in place, but have to wait to test. I haven't gotten a chance to test this yet. We do a lot more file uploads now than we used to.
 
 Changes:
+20250603 - moved this to use the newest libraries possible and deploy on tomcat 10. There were a few issues to make this happen. I upgraded the project to maven and got it configured properly. Moved to jdk 11 and jakarta servlet for tomcat 10. Fixed an issue determining the dad and procedure being called. We hadn't set up the development environment for this, so I was working on it in a local vm without a database. I should be moving it today and giving a solid test.
+
 20250521 - Some urls were getting cut off on redirects. It turns out owa.get_page returns a pl table of varchar2(256). Since the url is longer, it gets broken into multiple lines. I changed the code to search the headers for a location header. If found, it sets isRedirect to true and starts building the url. After this, if isRedirect is true, it handles the redirect. Otherwise, it handles the page as usual.
 
 20250520 - File upload was not checking if a file was uploaded before inserting it in the images table. I modified the code to check the size of the file and only saved it and gave it a filename if it was greater than 0.
